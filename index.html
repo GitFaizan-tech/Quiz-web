@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075333">
+  <meta name="description" content="Bright English Club Quiz Competition">
+  <title>BEC Quiz Competition | Bright English Club</title>
+  <style>
+    :root {
+      --green: #075333;
+      --deep: #043923;
+      --pale: #eaf3ed;
+      --ink: #17251d;
+      --muted: #66756c;
+      --line: #dce6df;
+      --white: #fff;
+      --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f7f4;
+      color: var(--ink);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+    button, input, select { font: inherit; }
+    .hero {
+      color: white;
+      background: linear-gradient(135deg, var(--deep), var(--green));
+      padding: 28px 18px 48px;
+    }
+    .hero-inner, main { width: min(760px, calc(100% - 28px)); margin: auto; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center; background: white; color: var(--green);
+      font-weight: 900; letter-spacing: -1px;
+    }
+    .brand small { display: block; color: #c8dfd1; letter-spacing: 2px; font-size: 11px; }
+    .brand strong { letter-spacing: 1px; }
+    .hero-copy { padding-top: 34px; max-width: 600px; }
+    .eyebrow { color: #bfe0cd; font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+    h1 { font-size: clamp(30px, 7vw, 48px); line-height: 1.08; margin: 10px 0; }
+    .hero-copy p { color: #e0eee5; margin: 0; }
+    main { margin-top: -24px; padding-bottom: 48px; }
+    .panel {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px); box-shadow: 0 12px 35px #173d2510;
+    }
+    h2 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 700; }
+    input, select {
+      width: 100%; border: 1px solid #cbd8cf; border-radius: 10px;
+      padding: 12px 13px; background: white; color: var(--ink); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px #07533318; }
+    .notice { background: var(--pale); border-radius: 10px; padding: 12px 14px; color: #31523e; font-size: 12px; margin: 18px 0; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 13px 18px; cursor: pointer;
+      background: var(--green); color: white; font-weight: 800; width: 100%;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--deep); transform: translateY(-1px); }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .error { color: var(--danger); font-size: 13px; margin: 12px 0 0; }
+    .hidden { display: none !important; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .timer { background: var(--pale); color: var(--green); border-radius: 999px; padding: 8px 14px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .progress-wrap { height: 7px; background: #e8eee9; border-radius: 99px; overflow: hidden; margin: 10px 0 22px; }
+    .progress { height: 100%; width: 0; background: var(--green); transition: width .2s; }
+    .question-count { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .question { font-size: 21px; line-height: 1.35; margin: 8px 0 18px; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 13px; border: 1px solid var(--line); background: white; border-radius: 11px;
+      cursor: pointer; color: var(--ink);
+    }
+    .option:hover { border-color: var(--green); background: #f8fbf9; }
+    .option.selected { border: 2px solid var(--green); background: var(--pale); padding: 12px; }
+    .letter {
+      width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px;
+      display: grid; place-items: center; background: #eef2ef; font-weight: 800; color: var(--green);
+    }
+    .quiz-actions { display: flex; gap: 10px; margin-top: 22px; }
+    .quiz-actions .btn { flex: 1; }
+    .secondary { background: #e9efeb; color: var(--green); }
+    .secondary:hover { background: #dce8df; }
+    .result-score { font-size: 54px; color: var(--green); font-weight: 900; line-height: 1.1; margin: 14px 0; }
+    .result-detail { color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 15px 25px; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .quiz-top { align-items: flex-start; }
+      .question { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="logo">BEC</div>
+        <div><strong>BRIGHT ENGLISH CLUB</strong><small>SPEAK. LEAD. INSPIRE.</small></div>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow">PRESENTS · QUIZ COMPETITION</div>
+        <h1>Challenge Your Knowledge.</h1>
+        <p>Think carefully, answer confidently, and give it your best.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="registration" class="panel">
+      <h2>Participant Registration</h2>
+      <p class="sub">Complete your details to enter the quiz.</p>
+      <form id="registrationForm">
+        <div class="grid">
+          <div class="field">
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="className">Class *</label>
+            <select id="className" name="class" required>
+              <option value="">Select class</option>
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+              <option>Class 9</option><option>Class 10</option>
+              <option>Class 11</option><option>Class 12</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="school">School / Institution *</label>
+            <input id="school" name="school" required maxlength="150" placeholder="Your school or institution">
+          </div>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile Number *</label>
+            <input id="mobile" name="mobile" type="tel" autocomplete="tel" required maxlength="25" placeholder="Your mobile number">
+          </div>
+        </div>
+        <div class="notice">
+          Your information will be used by Bright English Club to manage this competition and contact you about it. Only submit your details if you are permitted to register. If you are under 18, ask a parent/guardian or your school before submitting.
+        </div>
+        <button class="btn" id="registerButton" type="submit">REGISTER & CONTINUE</button>
+        <p id="registrationError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="quiz" class="panel hidden" aria-live="polite">
+      <div class="quiz-top">
+        <div><div class="eyebrow" style="color:var(--green)">BRIGHT ENGLISH CLUB</div><strong>Quiz Competition</strong></div>
+        <div class="timer" id="timer">20:00</div>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      <div class="question-count" id="questionCount"></div>
+      <h2 class="question" id="questionText"></h2>
+      <div class="options" id="options"></div>
+      <div class="quiz-actions">
+        <button class="btn secondary" id="previousButton" type="button">PREVIOUS</button>
+        <button class="btn" id="nextButton" type="button">NEXT</button>
+      </div>
+      <p class="sub" style="margin:14px 0 0">Your answers are saved on this page as you move between questions. The quiz submits automatically when the timer ends.</p>
+    </section>
+
+    <section id="result" class="panel hidden" aria-live="polite">
+      <div class="eyebrow" style="color:var(--green)">QUIZ COMPLETED</div>
+      <h2 id="resultHeading">Thank you for participating!</h2>
+      <div class="result-score" id="score">0/10</div>
+      <p class="result-detail" id="resultDetail"></p>
+      <div class="notice" id="resultNotice">Your result has been recorded. Thank you for taking part in the Bright English Club Quiz Competition.</div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Bright English Club · All rights reserved.</footer>
+
+  <script>
+    // 1) Replace this with your Formspree form endpoint.
+    // Example: https://formspree.io/f/abcdefgh
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+    // 2) Edit these sample questions and answers for your actual competition.
+    // correct is the zero-based option index: 0 = first option, 1 = second, etc.
+    const QUESTIONS = [
+      { q: "Which word is closest in meaning to 'benevolent'?", options: ["Cruel", "Kind", "Careless", "Proud"], correct: 1 },
+      { q: "Choose the grammatically correct sentence.", options: ["She go to school every day.", "She going to school every day.", "She goes to school every day.", "She gone to school every day."], correct: 2 },
+      { q: "What is the plural form of 'criterion'?", options: ["Criterions", "Criteria", "Criterias", "Criteriones"], correct: 1 },
+      { q: "Which part of speech is the word 'quickly'?", options: ["Adjective", "Noun", "Adverb", "Preposition"], correct: 2 },
+      { q: "Choose the correct passive form: 'They built the bridge.'", options: ["The bridge is built by them.", "The bridge was built by them.", "The bridge has build by them.", "The bridge built them."], correct: 1 },
+      { q: "Which sentence is an example of a complex sentence?", options: ["I came and I saw.", "Although it was raining, we played.", "Open the door.", "The sun is bright."], correct: 1 },
+      { q: "What does the idiom 'break the ice' mean?", options: ["To damage something", "To begin a friendly conversation", "To end a friendship", "To feel very cold"], correct: 1 },
+      { q: "Which is the correctly spelled word?", options: ["Accomodation", "Acommodation", "Accommodation", "Accommudation"], correct: 2 },
+      { q: "Choose the correct article: 'He is ___ honest man.'", options: ["a", "an", "the", "no article"], correct: 1 },
+      { q: "Which word is the opposite of 'expand'?", options: ["Enlarge", "Extend", "Contract", "Increase"], correct: 2 }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    $("year").textContent = new Date().getFullYear();
+
+    let participant = {};
+    let answers = Array(QUESTIONS.length).fill(null);
+    let current = 0;
+    let remainingSeconds = 20 * 60;
+    let timerInterval = null;
+    let submitted = false;
+
+    $("registrationForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      $("registrationError").textContent = "";
+
+      if (FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
+        $("registrationError").textContent = "Website setup is incomplete: add your Formspree form ID in the code first.";
+        return;
+      }
+
+      const button = $("registerButton");
+      button.disabled = true;
+      button.textContent = "SUBMITTING...";
+
+      const data = new FormData(event.currentTarget);
+      participant = {
+        name: data.get("name").trim(),
+        className: data.get("class"),
+        school: data.get("school").trim(),
+        email: data.get("email").trim(),
+        mobile: data.get("mobile").trim()
+      };
+
+      data.append("_subject", "BEC Quiz Competition - New Registration");
+      data.append("form_type", "Participant Registration");
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: data,
+          headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) throw new Error("Registration could not be submitted.");
+        $("registration").classList.add("hidden");
+        $("quiz").classList.remove("hidden");
+        renderQuestion();
+        startTimer();
+      } catch (error) {
+        $("registrationError").textContent = "We couldn't submit your registration. Please check your internet connection and try again.";
+        button.disabled = false;
+        button.textContent = "REGISTER & CONTINUE";
+      }
+    });
+
+    function renderQuestion() {
+      const item = QUESTIONS[current];
+      $("questionCount").textContent = `QUESTION ${current + 1} OF ${QUESTIONS.length}`;
+      $("questionText").textContent = item.q;
+      $("progress").style.width = `${((current + 1) / QUESTIONS.length) * 100}%`;
+      $("options").innerHTML = "";
+
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option" + (answers[current] === index ? " selected" : "");
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = String.fromCharCode(65 + index);
+        const label = document.createElement("span");
+        label.textContent = option;
+        button.append(letter, label);
+        button.addEventListener("click", () => {
+          answers[current] = index;
+          renderQuestion();
+        });
+        $("options").appendChild(button);
+      });
+
+      $("previousButton").disabled = current === 0;
+      $("previousButton").style.opacity = current === 0 ? ".45" : "1";
+      $("nextButton").textContent = current === QUESTIONS.length - 1 ? "SUBMIT QUIZ" : "NEXT";
+    }
+
+    $("previousButton").addEventListener("click", () => {
+      if (current > 0) { current--; renderQuestion(); }
+    });
+
+    $("nextButton").addEventListener("click", () => {
+      if (current < QUESTIONS.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        finishQuiz("manual");
+      }
+    });
+
+    function startTimer() {
+      updateTimer();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimer();
+        if (remainingSeconds <= 0) finishQuiz("time");
+      }, 1000);
+    }
+
+    function updateTimer() {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      $("timer").textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      if (remainingSeconds <= 60) $("timer").style.color = "#b42318";
+    }
+
+    async function finishQuiz(reason) {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+
+      const score = QUESTIONS.reduce((total, question, index) =>
+        total + (answers[index] === question.correct ? 1 : 0), 0);
+
+      $("quiz").classList.add("hidden");
+      $("result").classList.remove("hidden");
+      $("score").textContent = `${score}/${QUESTIONS.length}`;
+      $("resultDetail").textContent =
+        `${participant.name}, you answered ${answers.filter(a => a !== null).length} of ${QUESTIONS.length} questions. ` +
+        (reason === "time" ? "The time limit was reached." : "You submitted the quiz.");
+
+      // Send the result to Formspree as a second submission.
+      const resultData = new FormData();
+      resultData.append("_subject", "BEC Quiz Competition - Quiz Result");
+      resultData.append("form_type", "Quiz Result");
+      resultData.append("name", participant.name);
+      resultData.append("class", participant.className);
+      resultData.append("school", participant.school);
+      resultData.append("email", participant.email);
+      resultData.append("mobile", participant.mobile);
+      resultData.append("score", `${score}/${QUESTIONS.length}`);
+      resultData.append("answered", String(answers.filter(a => a !== null).length));
+      resultData.append("completion", reason === "time" ? "Time expired" : "Submitted");
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: resultData,
+          headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) throw new Error("Result submission failed");
+      } catch (error) {
+        $("resultNotice").textContent =
+          "Your score is shown above, but the result could not be sent to the organiser. Please contact Bright English Club and share your score.";
+      }
+    }
+  </script>
+</body>
+</html>
