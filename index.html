@@ -507,10 +507,8 @@
 
       $("quiz").classList.add("hidden");
       $("result").classList.remove("hidden");
-      $("score").textContent = `${score}/${QUESTIONS.length}`;
-      $("resultDetail").textContent =
-        `${participant.name}, you answered ${answers.filter(a => a !== null).length} of ${QUESTIONS.length} questions. ` +
-        (reason === "time" ? "The time limit was reached." : "You submitted the quiz.");
+      $("resultNotice").textContent =
+  `${participant.name}, your quiz has been submitted successfully. Your result will be reviewed by the organisers.`;
 
       // Send the result to Formspree as a second submission.
       const resultData = new FormData();
