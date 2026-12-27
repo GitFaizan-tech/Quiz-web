@@ -193,17 +193,197 @@
     // 2) Edit these sample questions and answers for your actual competition.
     // correct is the zero-based option index: 0 = first option, 1 = second, etc.
     const QUESTIONS = [
-      { q: "Which word is closest in meaning to 'benevolent'?", options: ["Cruel", "Kind", "Careless", "Proud"], correct: 1 },
-      { q: "Choose the grammatically correct sentence.", options: ["She go to school every day.", "She going to school every day.", "She goes to school every day.", "She gone to school every day."], correct: 2 },
-      { q: "What is the plural form of 'criterion'?", options: ["Criterions", "Criteria", "Criterias", "Criteriones"], correct: 1 },
-      { q: "Which part of speech is the word 'quickly'?", options: ["Adjective", "Noun", "Adverb", "Preposition"], correct: 2 },
-      { q: "Choose the correct passive form: 'They built the bridge.'", options: ["The bridge is built by them.", "The bridge was built by them.", "The bridge has build by them.", "The bridge built them."], correct: 1 },
-      { q: "Which sentence is an example of a complex sentence?", options: ["I came and I saw.", "Although it was raining, we played.", "Open the door.", "The sun is bright."], correct: 1 },
-      { q: "What does the idiom 'break the ice' mean?", options: ["To damage something", "To begin a friendly conversation", "To end a friendship", "To feel very cold"], correct: 1 },
-      { q: "Which is the correctly spelled word?", options: ["Accomodation", "Acommodation", "Accommodation", "Accommudation"], correct: 2 },
-      { q: "Choose the correct article: 'He is ___ honest man.'", options: ["a", "an", "the", "no article"], correct: 1 },
-      { q: "Which word is the opposite of 'expand'?", options: ["Enlarge", "Extend", "Contract", "Increase"], correct: 2 }
-    ];
+  {
+    question: "Choose the grammatically correct sentence.",
+    options: [
+      "Neither of the two boys have completed their assignments.",
+      "Neither of the two boys has completed his assignment.",
+      "Neither of the two boys are completing his assignment.",
+      "Neither of the two boys were completing their assignment."
+    ],
+    answer: 1
+  },
+  {
+    question: "Identify the correctly transformed sentence: 'He is too weak to walk.'",
+    options: [
+      "He is so weak that he cannot walk.",
+      "He is so weak that he can walk.",
+      "He is very weak to walk.",
+      "He is weak enough that he cannot walk."
+    ],
+    answer: 0
+  },
+  {
+    question: "Choose the correct preposition: 'He has been suffering ___ fever for three days.'",
+    options: ["with", "by", "from", "of"],
+    answer: 2
+  },
+  {
+    question: "Which sentence contains a dangling modifier?",
+    options: [
+      "Walking through the park, I saw a beautiful butterfly.",
+      "Having finished the work, she went home.",
+      "Walking through the park, the flowers looked beautiful.",
+      "After completing the assignment, he submitted it."
+    ],
+    answer: 2
+  },
+  {
+    question: "Choose the correct indirect speech: He said, 'I have been waiting for you.'",
+    options: [
+      "He said that he has been waiting for me.",
+      "He said that he had been waiting for me.",
+      "He said that he was waiting for me.",
+      "He said that he had waited for me."
+    ],
+    answer: 1
+  },
+  {
+    question: "Which word is closest in meaning to 'Obsolete'?",
+    options: [
+      "Innovative",
+      "Outdated",
+      "Essential",
+      "Temporary"
+    ],
+    answer: 1
+  },
+  {
+    question: "Identify the figure of speech: 'The wind whispered through the trees.'",
+    options: [
+      "Hyperbole",
+      "Metaphor",
+      "Personification",
+      "Oxymoron"
+    ],
+    answer: 2
+  },
+  {
+    question: "Choose the correct conditional sentence.",
+    options: [
+      "If I knew his number, I would have called him yesterday.",
+      "If I had known his number, I would have called him yesterday.",
+      "If I have known his number, I would call him yesterday.",
+      "If I would know his number, I had called him yesterday."
+    ],
+    answer: 1
+  },
+  {
+    question: "Which sentence uses the subjunctive mood correctly?",
+    options: [
+      "The teacher suggested that he studies harder.",
+      "The teacher suggested that he study harder.",
+      "The teacher suggested that he studied harder.",
+      "The teacher suggested that he will study harder."
+    ],
+    answer: 1
+  },
+  {
+    question: "Choose the correct word: 'The principal, along with the teachers, ___ attending the ceremony.'",
+    options: ["are", "were", "is", "have"],
+    answer: 2
+  },
+  {
+    question: "What does the idiom 'To burn the midnight oil' mean?",
+    options: [
+      "To waste valuable resources",
+      "To work or study late at night",
+      "To create unnecessary trouble",
+      "To celebrate an achievement"
+    ],
+    answer: 1
+  },
+  {
+    question: "Identify the sentence that contains a gerund.",
+    options: [
+      "She is swimming in the river.",
+      "Swimming is an excellent exercise.",
+      "She swims every morning.",
+      "She has swum across the river."
+    ],
+    answer: 1
+  },
+  {
+    question: "Choose the correctly punctuated sentence.",
+    options: [
+      "Its a beautiful day, isn't it?",
+      "It's a beautiful day, isn't it?",
+      "Its' a beautiful day, isnt it?",
+      "It's a beautiful day isn't it."
+    ],
+    answer: 1
+  },
+  {
+    question: "Which of the following is an example of a complex sentence?",
+    options: [
+      "He worked hard, and he succeeded.",
+      "He worked hard but failed.",
+      "Although he was tired, he continued working.",
+      "He worked hard; he succeeded."
+    ],
+    answer: 2
+  },
+  {
+    question: "Choose the correct passive voice: 'Who wrote this novel?'",
+    options: [
+      "By whom this novel was written?",
+      "By whom was this novel written?",
+      "Who was this novel written by?",
+      "Both B and C"
+    ],
+    answer: 3
+  },
+  {
+    question: "Which word is the antonym of 'Meticulous'?",
+    options: [
+      "Careful",
+      "Precise",
+      "Careless",
+      "Thorough"
+    ],
+    answer: 2
+  },
+  {
+    question: "Identify the error: 'One of my friends are planning to study abroad.'",
+    options: [
+      "'One' should be replaced with 'Each'.",
+      "'Friends' should be singular.",
+      "'Are' should be replaced with 'is'.",
+      "'Planning' should be replaced with 'plans'."
+    ],
+    answer: 2
+  },
+  {
+    question: "Choose the correct form: 'No sooner ___ the station than the train departed.'",
+    options: [
+      "I reached",
+      "had I reached",
+      "I had reached",
+      "did I reached"
+    ],
+    answer: 1
+  },
+  {
+    question: "What is the meaning of the word 'Ubiquitous'?",
+    options: [
+      "Existing everywhere",
+      "Extremely rare",
+      "Difficult to understand",
+      "Completely unnecessary"
+    ],
+    answer: 0
+  },
+  {
+    question: "Choose the grammatically correct sentence.",
+    options: [
+      "Despite of his poverty, he is honest.",
+      "In spite his poverty, he is honest.",
+      "Despite being poor, he is honest.",
+      "Although his poverty, he is honest."
+    ],
+    answer: 2
+  }
+];
 
     const $ = (id) => document.getElementById(id);
     $("year").textContent = new Date().getFullYear();
