@@ -441,7 +441,7 @@
     function renderQuestion() {
       const item = QUESTIONS[current];
       $("questionCount").textContent = `QUESTION ${current + 1} OF ${QUESTIONS.length}`;
-      $("questionText").textContent = item.q;
+      $("questionText").textContent = item.question;
       $("progress").style.width = `${((current + 1) / QUESTIONS.length) * 100}%`;
       $("options").innerHTML = "";
 
