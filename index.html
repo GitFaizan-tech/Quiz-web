@@ -502,7 +502,7 @@
       clearInterval(timerInterval);
 
       const score = QUESTIONS.reduce((total, question, index) =>
-        total + (answers[index] === question.correct ? 1 : 0), 0);
+  total + (answers[index] === question.answer ? 1 : 0), 0);
 
       $("quiz").classList.add("hidden");
       $("result").classList.remove("hidden");
